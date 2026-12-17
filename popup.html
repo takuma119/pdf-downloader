@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 360px;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #222;
+    }
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #groupSection {
+      display: none;
+      background: #f5f7fa;
+      border: 1px solid #e1e4e8;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+    }
+    .group-title {
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .group-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .group-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+      padding: 2px 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    #list {
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 6px;
+      margin-bottom: 10px;
+    }
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .item:last-child { border-bottom: none; }
+    .item label {
+      word-break: break-all;
+      cursor: pointer;
+      line-height: 1.35;
+      flex: 1;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #fff;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background-color: #106ebe; }
+    button:disabled { background-color: #ccc; cursor: not-allowed; }
+    .empty { color: #666; text-align: center; padding: 16px 0; }
+  </style>
+</head>
+<body>
+  <h3>
+    <span>検出されたPDF</span>
+    <span id="count">0件</span>
+  </h3>
+
+  <div id="groupSection">
+    <div class="group-title">タブグループごとに選択切替</div>
+    <div id="groupChips" class="group-chips"></div>
+  </div>
+
+  <div id="list"></div>
+  <button id="downloadBtn" disabled>選択したPDFをダウンロード</button>
+  <script src="popup.js"></script>
+</body>
+</html>
